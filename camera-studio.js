@@ -26,6 +26,8 @@
   var selectedPreset = presets[4];
   var intensity = 100;
   var mediaStream = null;
+  var cameraStarting = false;
+  var cameraRequest = 0;
   var videoElement = null;
   var previewCanvas = null;
   var sourceCanvas = null;
@@ -406,19 +408,28 @@
   }
 
   async function startCamera() {
-    if (mediaStream) return;
+    if (mediaStream || cameraStarting) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       setStatus('Camera needs HTTPS and a supported browser');
       result.textContent = 'Open PrismFX using its https:// GitHub Pages address, then allow camera access in your browser.';
       return;
     }
+    var requestId = ++cameraRequest;
+    cameraStarting = true;
     setStatus('Requesting camera permission…');
     cameraButton.disabled = true;
     try {
       var videoConstraints = { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 24, max: 30 } };
       if (cameraSelect.value) videoConstraints.deviceId = { exact: cameraSelect.value };
       else videoConstraints.facingMode = 'user';
-      mediaStream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints, audio: false });
+      var requestedStream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints, audio: false });
+      if (requestId !== cameraRequest || !shell.classList.contains('pf-open')) {
+        requestedStream.getTracks().forEach(function (track) { track.stop(); });
+        cameraStarting = false;
+        return;
+      }
+      mediaStream = requestedStream;
+      cameraStarting = false;
       videoElement.srcObject = mediaStream;
       await videoElement.play();
       await refreshCameraList();
@@ -430,6 +441,7 @@
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(drawFrame);
     } catch (err) {
+      cameraStarting = false;
       mediaStream = null;
       cameraButton.disabled = false;
       cameraButton.textContent = 'Activate Camera';
@@ -442,6 +454,8 @@
   }
 
   function stopCamera() {
+    cameraRequest++;
+    cameraStarting = false;
     cancelAnimationFrame(rafId);
     if (mediaStream) {
       mediaStream.getTracks().forEach(function (track) { track.stop(); });
@@ -511,7 +525,7 @@
         recordStream = null;
         recorder = null;
         recorderChunks = [];
-        recordButton.style.display = '';
+        recordButton.style.display = activeMode === 'video' ? '' : 'none';
         stopButton.style.display = 'none';
         setStatus('Camera live');
       };
@@ -549,7 +563,6 @@
     recordButton.style.display = mode === 'video' && !(recorder && recorder.state === 'recording') ? '' : 'none';
     stopButton.style.display = mode === 'video' && recorder && recorder.state === 'recording' ? '' : 'none';
     cameraButton.textContent = mediaStream ? 'Camera Active' : 'Activate Camera';
-    if (!mediaStream) startCamera();
   }
 
   function openStudio(mode) {
