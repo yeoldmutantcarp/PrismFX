@@ -27,18 +27,22 @@ h1{margin:0 0 10px;font-size:28px}p{color:#b9bbce;line-height:1.6}.track{height:
 <script>
 (async()=>{
  try{
-  const response=await fetch(new URL("./prismfx.bundle.gz.b64",document.baseURI),{cache:"no-store"});
-  if(!response.ok)throw new Error("Could not load the PrismFX app bundle ("+response.status+").");
-  const encoded=(await response.text()).trim();
+  const files=["prismfx.bundle.gz.b64","prismfx.part02","prismfx.part03","prismfx.part04","prismfx.part05","prismfx.part06","prismfx.part07","prismfx.part08","prismfx.part09","prismfx.part10"];
+  const responses=await Promise.all(files.map(path=>fetch(new URL("./"+path,document.baseURI),{cache:"no-store"})));
+  const failed=responses.findIndex(response=>!response.ok);
+  if(failed!==-1)throw new Error("Could not load app bundle segment "+(failed+1)+" ("+responses[failed].status+").");
+  const chunks=await Promise.all(responses.map(response=>response.text()));
+  const encoded=chunks.join("").trim();
+  if(encoded.length!==24368||!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded))throw new Error("The PrismFX app bundle failed its integrity check.");
   const binary=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
   if(!("DecompressionStream" in window))throw new Error("This browser does not support compressed app loading. Please use an up-to-date Chrome or Edge browser.");
   const stream=new Blob([binary]).stream().pipeThrough(new DecompressionStream("gzip"));
   const html=await new Response(stream).text();
-  if(!html.includes("PrismFX"))throw new Error("The app bundle could not be verified.");
+  if(!html.includes("<title>PrismFX")||!html.includes("250 PRESETS"))throw new Error("The app bundle could not be verified.");
   document.open();document.write(html);document.close();
  }catch(error){
   document.getElementById("track").style.display="none";
-  const e=document.getElementById("error");e.style.display="block";e.textContent=error.message+" Refresh the page, or check that prismfx.bundle.gz.b64 exists beside index.html in the repository.";
+  const e=document.getElementById("error");e.style.display="block";e.textContent=error.message+" Refresh the page or check that all prismfx.part files exist beside index.html in the repository.";
   document.getElementById("status").textContent="PrismFX could not start.";
  }
 })();
