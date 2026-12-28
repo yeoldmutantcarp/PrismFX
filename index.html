@@ -38,7 +38,7 @@ h1{margin:0 0 10px;font-size:28px}p{color:#b9bbce;line-height:1.6}.track{height:
   if(!("DecompressionStream" in window))throw new Error("This browser does not support compressed app loading. Please use an up-to-date Chrome or Edge browser.");
   const stream=new Blob([binary]).stream().pipeThrough(new DecompressionStream("gzip"));
   let html=await new Response(stream).text();
-  if(!html.includes('camera-studio.js'))html=html.replace('</body>','<'+'script src="./camera-studio.js?v=e472dd6889d5cf77e3aaa5b7a3d03aca5cff4b79"></scr'+'ipt></body>');
+  if(!html.includes('camera-studio.js'))html=html.replace('</body>','<'+'script src="./camera-studio.js?v=71f9475593fc7b45b3685e5cd478ef60e55f1cd0"></scr'+'ipt></body>');
   if(!html.includes('camera-studio.js'))throw new Error('Could not attach the camera studio.');
   if(!html.includes("<title>PrismFX")||!html.includes("250 PRESETS"))throw new Error("The app bundle could not be verified.");
   document.open();document.write(html);document.close();
