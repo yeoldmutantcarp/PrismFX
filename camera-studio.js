@@ -4,8 +4,6 @@
   window.__prismfxCameraStudioInstalled = true;
 
   var kernelNames = ["Spherical Lens Expansion","Barrel Lens Compression","Pincushion Expansion","Radial Pinch","Radial Bulge","Angular Twist","Vortex Torque","Concentric Ripples","Dual Ring Waves","Horizontal Sine Drift","Vertical Sine Drift","Cross Current","Diagonal Current","Zigzag Fold","Kaleidoscope Facets","Mirror Fan","Tunnel Rings","Starburst Rays","Petal Projection","Pixel Grid","Honeycomb Cells","Logarithmic Spiral","Orbit Displacement","Saddle Surface","Diagonal Shear","Anamorphic Projection","Panorama Projection","Polar Waves","Checker Displacement","Orbiting Lens","Gaussian Lens","Prism Fold"];
-  var effectPrefixes = ["Prismatic","Orbital","Liquid","Celestial","Glacial","Volcanic","Botanical","Mechanical","Optical","Mirrored","Elastic","Fractal","Sonic","Magnetic","Paperfold","Neon","Crystal","Cosmic","Geometric","Spectral","Gravity","Dreamlike","Cellular","Architectural","Temporal"];
-  var effectMotifs = ["Bloom","Corridor","Aperture","Mosaic","Vortex","Lattice","Halo","Tapestry","Chamber","Portal"];
   var effectNames = [
     "Fisheye",
     "Swirl",
