@@ -654,8 +654,7 @@
         var dst = outputFrame.data;
         var total = pixelMap.length;
         for (var i = 0; i < total; i++) {
-          var mapped = pixelMap[i];
-          var si = Math.round(i + (mapped - i) * (effectMix / 100)) * 4;
+          var si = pixelMap[i] * 4;
           var di = i * 4;
           dst[di] = src[si];
           dst[di + 1] = src[si + 1];
