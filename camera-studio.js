@@ -6,10 +6,36 @@
   var kernelNames = ["Spherical Lens Expansion","Barrel Lens Compression","Pincushion Expansion","Radial Pinch","Radial Bulge","Angular Twist","Vortex Torque","Concentric Ripples","Dual Ring Waves","Horizontal Sine Drift","Vertical Sine Drift","Cross Current","Diagonal Current","Zigzag Fold","Kaleidoscope Facets","Mirror Fan","Tunnel Rings","Starburst Rays","Petal Projection","Pixel Grid","Honeycomb Cells","Logarithmic Spiral","Orbit Displacement","Saddle Surface","Diagonal Shear","Anamorphic Projection","Panorama Projection","Polar Waves","Checker Displacement","Orbiting Lens","Gaussian Lens","Prism Fold"];
   var effectPrefixes = ["Prismatic","Orbital","Liquid","Celestial","Glacial","Volcanic","Botanical","Mechanical","Optical","Mirrored","Elastic","Fractal","Sonic","Magnetic","Paperfold","Neon","Crystal","Cosmic","Geometric","Spectral","Gravity","Dreamlike","Cellular","Architectural","Temporal"];
   var effectMotifs = ["Bloom","Corridor","Aperture","Mosaic","Vortex","Lattice","Halo","Tapestry","Chamber","Portal"];
-  var effectNames = [];
+  var coreEffectNames = [
+    'Fisheye','Swirl','Vortex','Barrel Lens','Pincushion Lens',
+    'Bubble Lens','Tiny Planet','Kaleidoscope','Mirror Tunnel','Spiral Warp',
+    'Radial Ripple','Double Helix','Starburst Lens','Pinch Field','Bulge Lens',
+    'Honeycomb Mosaic','Pixelated Orbit','Anamorphic Stretch','Panorama Bend','Zigzag Prism',
+    'Saddle Warp','Liquid Mercury','Gravity Well','Petal Kaleidoscope','Orbiting Lens'
+  ];
+  var generatedEffectNames = [];
   effectPrefixes.forEach(function(prefix) {
-    effectMotifs.forEach(function(motif) { effectNames.push(prefix + ' ' + motif); });
+    effectMotifs.forEach(function(motif) { generatedEffectNames.push(prefix + ' ' + motif); });
   });
+  var effectNames = coreEffectNames.concat(generatedEffectNames.slice(0,225));
+  var coreRecipePairs = [
+    [0,25],[5,6],[6,21],[1,23],[2,24],
+    [4,30],[26,14],[14,15],[15,16],[21,5],
+    [7,8],[22,5],[17,18],[3,30],[4,0],
+    [20,19],[19,22],[25,24],[26,27],[13,31],
+    [23,12],[11,7],[30,6],[18,14],[29,22]
+  ];
+  var usedRecipePairs = new Set(coreRecipePairs.map(function(pair){return pair[0]+':'+pair[1];}));
+  var recipePairs = coreRecipePairs.slice();
+  for (var candidate=0; candidate<1024 && recipePairs.length<250; candidate++) {
+    var candidateA = candidate % 32;
+    var candidateB = Math.floor(candidate / 32);
+    var pairKey = candidateA + ':' + candidateB;
+    if (!usedRecipePairs.has(pairKey)) {
+      usedRecipePairs.add(pairKey);
+      recipePairs.push([candidateA,candidateB]);
+    }
+  }
   var controlLabelSets = [
     ['Primary warp depth','Secondary warp depth','Pattern density','Phase shift','Rotation','Focus X','Focus Y'],
     ['Lens curvature','Refraction scale','Surface detail','Wave phase','Optic angle','Lens center X','Lens center Y'],
@@ -27,10 +53,8 @@
     {key:'centerY',min:-0.8,max:0.8,step:0.01}
   ];
   var presets = effectNames.map(function(name,index) {
-    var a = (index * 13 + 7) % 32;
-    var carry = Math.floor((index * 13 + 7) / 32);
-    var group = Math.floor(index / 32);
-    var b = (group * 7 + carry) % 32;
+    var a = recipePairs[index][0];
+    var b = recipePairs[index][1];
     var labels = controlLabelSets[index % controlLabelSets.length];
     var settings = {
       depth:0.42 + ((index * 7) % 23) * 0.071,
