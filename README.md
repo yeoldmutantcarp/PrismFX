@@ -47,6 +47,6 @@ The Photo and Video tabs now open the live Camera Lab. They use the device camer
 - Live webcam preview with adjustable intensity and camera selection.
 - Take photos directly from the live preview and save PNG files.
 - Record the filtered live preview and save WebM videos.
-- The effects remap image geometry rather than applying colour tints.
+- The effects remap image geometry rather than applying colour tints. Each of the 25 effect families has its own three parameter sliders (75 effect-specific controls total), plus manual distortion strength (0–300%), effect mix (0–100%), edge handling, and preview orientation.
 
 Camera access requires a secure HTTPS origin and browser permission. Video recording is supported in modern browsers that provide `MediaRecorder` and canvas capture.
