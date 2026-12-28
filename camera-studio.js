@@ -151,7 +151,7 @@
     }
   });
 
-  var activeMode = 'photo';  var activeMode = 'photo';
+  var activeMode = 'photo';
   var selectedPreset = presets[4];
   var distortionStrength = 100;
   var effectMix = 100;
@@ -234,7 +234,7 @@
     '#prismfx-camera-shell .pf-intensity{padding:3px 0;border:0;display:grid;grid-template-columns:1fr auto;gap:5px 10px}',
     '#prismfx-camera-shell .pf-intensity input{grid-column:1/3}',
     '#prismfx-camera-shell .pf-effects-card{overflow:auto}',
-    '#prismfx-camera-shell .pf-effects-list{max-height:27vh;flex:none}'
+    '#prismfx-camera-shell .pf-effects-list{max-height:27vh;flex:none}',
     '#prismfx-camera-shell .pf-note{font-size:12px;color:#a8b0c9}',
     '#prismfx-camera-shell .pf-recording{color:#ff9dad;font-weight:900}',
     '@media(max-width:900px){#prismfx-camera-shell .pf-main{grid-template-columns:1fr}#prismfx-camera-shell .pf-effects-card{max-height:42vh}#prismfx-camera-preview{max-height:48vh}}',
